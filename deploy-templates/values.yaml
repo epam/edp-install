@@ -719,6 +719,11 @@ krci-portal:
     # If not set, DEPENDENCY_TRACK_URL is used for both.
     DEPENDENCY_TRACK_URL: https://deptrack.example.com
     # DEPENDENCY_TRACK_WEB_URL: https://deptrack-public.example.com
+    # DEFECTDOJO_URL is used by the backend API client to read security findings from DefectDojo.
+    # DEFECTDOJO_WEB_URL is an optional override for browser-facing links. If not set, DEFECTDOJO_URL is used for both.
+    DEFECTDOJO_URL: ""
+    # DEFECTDOJO_WEB_URL: https://defectdojo-public.example.com
+    DEFECTDOJO_PRODUCT_TYPE: KubeRocketCI
     GITFUSION_URL: http://gitfusion.krci:8080
     # AGENT_SUBSTRATE_URL enables the Portal Agent mode (alpha) and the WorkerPool RBAC in krci-agents.
     # Cluster setup steps: krci-portal chart. The krci-agents namespace must exist.
@@ -727,6 +732,7 @@ krci-portal:
   # -- Sources of the portal environment (envFrom of the Deployment). The portal does not start without them.
   # The `portal-config` ConfigMap is rendered from `configEnv`. The `portal-secret` Secret keeps the sensitive data:
   # it must hold `SERVER_SECRET` and is created manually or by `eso`. Until the Secret exists, the pod stays in `CreateContainerConfigError`.
+  # The Secret also holds the optional integration tokens: `SONAR_TOKEN` (SonarQube), `DEPENDENCY_TRACK_API_KEY` (Dependency-Track), `DEFECTDOJO_TOKEN` (DefectDojo).
   extraEnvFrom:
     - secretRef:
         name: portal-secret

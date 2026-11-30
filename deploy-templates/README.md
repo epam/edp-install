@@ -85,6 +85,8 @@ A Helm chart for KubeRocketCI Platform
 | krci-portal.configEnv.API_PREFIX | string | `"/api"` |  |
 | krci-portal.configEnv.DEFAULT_CLUSTER_NAME | string | `"core"` |  |
 | krci-portal.configEnv.DEFAULT_CLUSTER_NAMESPACE | string | `"krci"` |  |
+| krci-portal.configEnv.DEFECTDOJO_PRODUCT_TYPE | string | `"KubeRocketCI"` |  |
+| krci-portal.configEnv.DEFECTDOJO_URL | string | `""` |  |
 | krci-portal.configEnv.DEPENDENCY_TRACK_URL | string | `"https://deptrack.example.com"` |  |
 | krci-portal.configEnv.DEPLOY_CLIENT_DIST_DIR | string | `"/app/static"` |  |
 | krci-portal.configEnv.GITFUSION_URL | string | `"http://gitfusion.krci:8080"` |  |
@@ -103,7 +105,7 @@ A Helm chart for KubeRocketCI Platform
 | krci-portal.eso.enabled | bool | `false` | Install components of the ESO. |
 | krci-portal.eso.provider | string | `"aws"` | Defines provider type. One of `aws`, `generic`, or `vault`. |
 | krci-portal.eso.secretPath | string | `"/edp/deploy-secrets"` | Defines the path to the secret in the provider. If provider is `vault`, this is the path must be prefixed with `secret/`. |
-| krci-portal.extraEnvFrom | list | `[{"secretRef":{"name":"portal-secret"}},{"configMapRef":{"name":"portal-config"}}]` | Sources of the portal environment (envFrom of the Deployment). The portal does not start without them. The `portal-config` ConfigMap is rendered from `configEnv`. The `portal-secret` Secret keeps the sensitive data: it must hold `SERVER_SECRET` and is created manually or by `eso`. Until the Secret exists, the pod stays in `CreateContainerConfigError`. |
+| krci-portal.extraEnvFrom | list | `[{"secretRef":{"name":"portal-secret"}},{"configMapRef":{"name":"portal-config"}}]` | Sources of the portal environment (envFrom of the Deployment). The portal does not start without them. The `portal-config` ConfigMap is rendered from `configEnv`. The `portal-secret` Secret keeps the sensitive data: it must hold `SERVER_SECRET` and is created manually or by `eso`. Until the Secret exists, the pod stays in `CreateContainerConfigError`. The Secret also holds the optional integration tokens: `SONAR_TOKEN` (SonarQube), `DEPENDENCY_TRACK_API_KEY` (Dependency-Track), `DEFECTDOJO_TOKEN` (DefectDojo). |
 | marketplaceTemplates | object | `{"enabled":true}` | This block is a configuration section that controls the creation of the default marketplace templates. |
 | quickLinks | object | `` | Define platform Quick Links, more details: https://github.com/epam/edp-codebase-operator/ Example: "https://argocd.example.com" |
 | quickLinks.logging.provider | string | `""` | Define the provider name for correct URL generation. Available providers: "opensearch", "datadog". If the provider name is not specified, the base URL will be used. |
