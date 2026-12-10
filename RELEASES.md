@@ -4,6 +4,7 @@
 
 Get acquainted with the latest KubeRocketCI releases.
 
+* [Version 3.17.0](#3.17.0)
 * [Version 3.16.1](#3.16.1)
 * [Version 3.16.0](#3.16.0)
 * [Version 3.15.0](#3.15.0)
@@ -17,6 +18,110 @@ Get acquainted with the latest KubeRocketCI releases.
 * [Version 3.13.0](#3.13.0)
 
 For earlier releases, please refer to the [OLD-RELEASES.md](OLD-RELEASES.md) file.
+
+## Version 3.17.0 <a name="3.17.0"></a> (December 10, 2026)
+
+### What's New
+
+The portal gets a new **Factory mode** for Agent Substrate: pages for Actors, Agents, Workers and Worker pools, an Agent detail with its egress policy, review runs and diagram, and a fleet Overview with capacity and items that need attention. The **PipelineRuns** page can save filter combinations as views, and the tab bar of detail pages scrolls when its tabs do not fit.
+
+KubeRocketCI 3.17.0 moves the **security views of the portal to DefectDojo**. The new **Findings** pages show vulnerabilities and exposed secrets of the platform, with a Security Findings tab on every codebase and the findings of each Environment on its Stage and CDPipeline pages, at the **Code**, **Image** and **Runtime** levels. The security scan tasks of the Tekton pipelines now tag every DefectDojo upload with the codebase, tenant and image, so the portal can find them. Read the upgrade guide before you upgrade: the **Container Scanning** pages no longer read Trivy Operator.
+
+The Tekton cache server now ships as the **krci-cache** chart from its own repository, and it runs as a non-root user on a distroless image. Git Servers get a clearer flow in the portal and in the documentation, and the platform images and dependencies are updated to patched versions.
+
+We continue to publish helpful video content on our [YouTube channel](https://www.youtube.com/@theplatformteam). Here's the latest content:
+
+* [Stop Sharing Your Cluster the Wrong Way](https://www.youtube.com/watch?v=OH7Dt3X8RuU)
+* [Why AI Needs a Delivery Standard - KubeRocketCI](https://www.youtube.com/watch?v=mCw6bOyr2gg)
+* [Debug Kubernetes Deployments with AI (KubeRocketCI)](https://www.youtube.com/watch?v=bX6ZIap32S4)
+
+### Breaking Changes
+
+* The `edp-tekton.tekton-cache.*` values are renamed to `edp-tekton.krci-cache.*`, and the cache chart now comes from the krci-cache repository. The Service is named `krci-cache`. Rename the key in your values before you upgrade; otherwise the cache settings fall back to defaults. ([EPMDEDP-17545](https://jiraeu.epam.com/browse/EPMDEDP-17545), [#601](https://github.com/epam/edp-install/pull/601), [#731](https://github.com/epam/edp-tekton/pull/731), [#80](https://github.com/KubeRocketCI/krci-cache/pull/80))
+* The **Container Scanning** pages **Overview**, **Vulnerability Reports** and **Exposed Secrets** of the portal are replaced by the **Findings** pages **Overview**, **Vulnerabilities** and **Exposed Secrets**, which read DefectDojo instead of Trivy Operator. The detail pages of one report are removed. Without DefectDojo (`DEFECTDOJO_URL`, `DEFECTDOJO_TOKEN`) the pages show `DefectDojo is not connected`, and the Runtime views need krci-security-operator chart 0.4.0 or later. Every user signed in to the portal sees all findings of the Product Type. See [Upgrade KubeRocketCI v3.16 to 3.17](https://docs.kuberocketci.io/docs/operator-guide/upgrade/upgrade-krci-3.17). ([EPMDEDP-16070](https://jiraeu.epam.com/browse/EPMDEDP-16070), [#506](https://github.com/KubeRocketCI/krci-portal/pull/506)) ([EPMDEDP-16072](https://jiraeu.epam.com/browse/EPMDEDP-16072), [#461](https://github.com/KubeRocketCI/krci-portal/pull/461)) ([EPMDEDP-16071](https://jiraeu.epam.com/browse/EPMDEDP-16071), [#603](https://github.com/epam/edp-install/pull/603))
+* The image scans keep one DefectDojo test per image, scanner and branch, titled `<scan type> (<branch>)`. The tests of earlier scans, titled `Trivy Scan` or `Anchore Grype` only, get no more scans: delete them from the codebase products in DefectDojo and triage the findings of the new tests again. ([EPMDEDP-17703](https://jiraeu.epam.com/browse/EPMDEDP-17703), [#741](https://github.com/epam/edp-tekton/pull/741))
+
+### Upgrades
+
+* Updated the portal runtime image to the Docker Hardened Image `node:22-alpine3.24`, patched production dependency CVEs, and bumped Storybook, Vite and Vitest to patched versions. ([EPMDEDP-17547](https://jiraeu.epam.com/browse/EPMDEDP-17547), [#463](https://github.com/KubeRocketCI/krci-portal/pull/463), [#464](https://github.com/KubeRocketCI/krci-portal/pull/464), [#467](https://github.com/KubeRocketCI/krci-portal/pull/467))
+* Bumped `golang.org/x/net` to v0.62.0 in edp-codebase-operator, edp-cd-pipeline-operator, edp-tekton, GitFusion and krci-cache. ([EPMDEDP-17543](https://jiraeu.epam.com/browse/EPMDEDP-17543), [#334](https://github.com/epam/edp-codebase-operator/pull/334), [#235](https://github.com/epam/edp-cd-pipeline-operator/pull/235), [#730](https://github.com/epam/edp-tekton/pull/730))
+* Built the edp-codebase-operator image on Alpine 3.24, and pinned the Alpine packages of krci-cache by minor version. Bumped `github.com/klauspost/compress` to v1.20.4 in edp-cd-pipeline-operator. ([EPMDEDP-17544](https://jiraeu.epam.com/browse/EPMDEDP-17544), [#335](https://github.com/epam/edp-codebase-operator/pull/335), [#79](https://github.com/KubeRocketCI/krci-cache/pull/79), [#236](https://github.com/epam/edp-cd-pipeline-operator/pull/236))
+* Bumped the third-party Tekton task images to patched versions, and the `tekton-dotnet` image to 6.0.4. ([EPMDEDP-17550](https://jiraeu.epam.com/browse/EPMDEDP-17550), [#733](https://github.com/epam/edp-tekton/pull/733), [#734](https://github.com/epam/edp-tekton/pull/734)) ([EPMDEDP-17578](https://jiraeu.epam.com/browse/EPMDEDP-17578), [#740](https://github.com/epam/edp-tekton/pull/740))
+* Switched the krci-cache image to a distroless static base that runs as the non-root user 65532. ([EPMDEDP-17548](https://jiraeu.epam.com/browse/EPMDEDP-17548), [#83](https://github.com/KubeRocketCI/krci-cache/pull/83)) ([EPMDEDP-17726](https://jiraeu.epam.com/browse/EPMDEDP-17726), [#88](https://github.com/KubeRocketCI/krci-cache/pull/88))
+
+### New Functionality
+
+* Added the Security Findings to the portal on top of DefectDojo: the **Findings** pages **Overview**, **Vulnerabilities** and **Exposed Secrets** with one filter bar, severity bars and a verdict. The **Security Findings** tab of a codebase shows the **Code**, **Image** and **Runtime** levels, the **Overview** tab shows a security line, and the Stage and CDPipeline pages show the findings of each Environment. ([EPMDEDP-16072](https://jiraeu.epam.com/browse/EPMDEDP-16072), [#461](https://github.com/KubeRocketCI/krci-portal/pull/461)) ([EPMDEDP-17588](https://jiraeu.epam.com/browse/EPMDEDP-17588), [#480](https://github.com/KubeRocketCI/krci-portal/pull/480)) ([EPMDEDP-17589](https://jiraeu.epam.com/browse/EPMDEDP-17589), [#486](https://github.com/KubeRocketCI/krci-portal/pull/486))
+* Added the DefectDojo settings of the portal to the chart: `DEFECTDOJO_URL` and `DEFECTDOJO_PRODUCT_TYPE` in `krci-portal.configEnv`, and `DEFECTDOJO_TOKEN` in the portal Secret. ([EPMDEDP-16071](https://jiraeu.epam.com/browse/EPMDEDP-16071), [#603](https://github.com/epam/edp-install/pull/603))
+* Tagged the DefectDojo uploads of the CI security scans with the codebase, tenant and image, so the portal finds the **Code** and **Image** tests of a codebase. ([EPMDEDP-17587](https://jiraeu.epam.com/browse/EPMDEDP-17587), [#736](https://github.com/epam/edp-tekton/pull/736))
+* Added **Factory mode** to the portal, which shows the Agent Substrate fleet when `AGENT_SUBSTRATE_URL` is set: the **Overview** with **At a glance**, **Capacity** and **Needs attention**, the **Actors**, **Agents** (also grouped by codebase), **Workers** and **Worker pools** pages, scheduling by worker selector, and the **Agent** detail with the egress policy, the **Produced** block of review runs, Tekton Results history of review runs and a **Diagram** view. The portal keeps the last fleet when Agent Substrate is unreachable. ([EPMDEDP-17596](https://jiraeu.epam.com/browse/EPMDEDP-17596), [#469](https://github.com/KubeRocketCI/krci-portal/pull/469)) ([EPMDEDP-17600](https://jiraeu.epam.com/browse/EPMDEDP-17600), [#471](https://github.com/KubeRocketCI/krci-portal/pull/471)) ([EPMDEDP-17632](https://jiraeu.epam.com/browse/EPMDEDP-17632), [#493](https://github.com/KubeRocketCI/krci-portal/pull/493))
+* Added read access to Agent Substrate worker pools (`workerpools.ate.dev`) for the admin, developer and viewer groups in the `krci-agents` namespace, and management access for the admin group. The rules apply when `krci-portal.configEnv.AGENT_SUBSTRATE_URL` is set, and the `krci-agents` namespace must exist. ([EPMDEDP-17610](https://jiraeu.epam.com/browse/EPMDEDP-17610), [#602](https://github.com/epam/edp-install/pull/602))
+* Added saved views to the **PipelineRuns** page. ([EPMDEDP-17528](https://jiraeu.epam.com/browse/EPMDEDP-17528), [#459](https://github.com/KubeRocketCI/krci-portal/pull/459), [#460](https://github.com/KubeRocketCI/krci-portal/pull/460))
+
+### Enhancements
+
+* Improved the tab bar of detail pages in the portal: it scrolls when the tabs do not fit. ([EPMDEDP-17526](https://jiraeu.epam.com/browse/EPMDEDP-17526), [#462](https://github.com/KubeRocketCI/krci-portal/pull/462))
+* Normalized the image name and version of CI image scans, and kept one DefectDojo test per image, scanner and branch. ([EPMDEDP-17563](https://jiraeu.epam.com/browse/EPMDEDP-17563), [#735](https://github.com/epam/edp-tekton/pull/735)) ([EPMDEDP-17703](https://jiraeu.epam.com/browse/EPMDEDP-17703), [#741](https://github.com/epam/edp-tekton/pull/741))
+* Enabled the pip cache in the Python pipelines by removing `--no-cache-dir`. ([EPMDEDP-17542](https://jiraeu.epam.com/browse/EPMDEDP-17542), [#737](https://github.com/epam/edp-tekton/pull/737))
+* Improved the interceptor logs: webhook processing failures are now reported. ([EPMDEDP-17522](https://jiraeu.epam.com/browse/EPMDEDP-17522), [#729](https://github.com/epam/edp-tekton/pull/729))
+* Improved server errors of the portal: public error messages and new reason tags are sent, and a server error returns only the status phrase and a request id. The REST contract document is generated and checked in CI. ([EPMDEDP-17766](https://jiraeu.epam.com/browse/EPMDEDP-17766), [#518](https://github.com/KubeRocketCI/krci-portal/pull/518)) ([EPMDEDP-17765](https://jiraeu.epam.com/browse/EPMDEDP-17765), [#517](https://github.com/KubeRocketCI/krci-portal/pull/517))
+
+### Fixed Issues
+
+* Fixed new Git Servers in the portal: they are named after their provider, the host shows on the codebase success page, and Gerrit is detected by provider in the branch name field and in PipelineRun source URLs. ([EPMDEDP-17421](https://jiraeu.epam.com/browse/EPMDEDP-17421), [#458](https://github.com/KubeRocketCI/krci-portal/pull/458))
+* Fixed the portal image on arm64: it now loads the correct SQLite binding. ([EPMDEDP-17518](https://jiraeu.epam.com/browse/EPMDEDP-17518), [#455](https://github.com/KubeRocketCI/krci-portal/pull/455))
+* Fixed the findings of Environments for users without Stage access. ([EPMDEDP-17645](https://jiraeu.epam.com/browse/EPMDEDP-17645), [#505](https://github.com/KubeRocketCI/krci-portal/pull/505))
+* Fixed the PipelineRuns page: unsafe or mistyped URL filter values are handled, and deploy and clean runs show under one codebase and type **All**. ([EPMDEDP-17640](https://jiraeu.epam.com/browse/EPMDEDP-17640), [#511](https://github.com/KubeRocketCI/krci-portal/pull/511)) ([EPMDEDP-17641](https://jiraeu.epam.com/browse/EPMDEDP-17641), [#512](https://github.com/KubeRocketCI/krci-portal/pull/512))
+* Fixed the PipelineRun change number and author: the portal reads them from the edp-tekton keys. ([EPMDEDP-17625](https://jiraeu.epam.com/browse/EPMDEDP-17625), [#488](https://github.com/KubeRocketCI/krci-portal/pull/488))
+* Fixed portal dialogs without accessible descriptions. ([EPMDEDP-17616](https://jiraeu.epam.com/browse/EPMDEDP-17616), [#485](https://github.com/KubeRocketCI/krci-portal/pull/485))
+
+### Documentation
+
+* The [Upgrade KubeRocketCI v3.16 to 3.17](https://docs.kuberocketci.io/docs/operator-guide/upgrade/upgrade-krci-3.17) page has been added. ([EPMDEDP-16071](https://jiraeu.epam.com/browse/EPMDEDP-16071), [#461](https://github.com/KubeRocketCI/docs/pull/461)) ([EPMDEDP-17703](https://jiraeu.epam.com/browse/EPMDEDP-17703), [#462](https://github.com/KubeRocketCI/docs/pull/462))
+
+The [Getting Started](https://docs.kuberocketci.io/docs/about-platform) section is updated with the following:
+
+* The [Integrate GitHub](https://docs.kuberocketci.io/docs/quick-start/integrate-github) page has been updated. ([EPMDEDP-17421](https://jiraeu.epam.com/browse/EPMDEDP-17421), [#450](https://github.com/KubeRocketCI/docs/pull/450))
+
+The [Operator Guide](https://docs.kuberocketci.io/docs/operator-guide) section is updated with the following:
+
+* The [Runtime Security Findings in DefectDojo](https://docs.kuberocketci.io/docs/operator-guide/devsecops/runtime-security-findings) page has been added. ([EPMDEDP-17560](https://jiraeu.epam.com/browse/EPMDEDP-17560), [#452](https://github.com/KubeRocketCI/docs/pull/452)) ([EPMDEDP-17563](https://jiraeu.epam.com/browse/EPMDEDP-17563), [#456](https://github.com/KubeRocketCI/docs/pull/456)) ([EPMDEDP-17703](https://jiraeu.epam.com/browse/EPMDEDP-17703), [#462](https://github.com/KubeRocketCI/docs/pull/462))
+* The [Security Scanning Pipelines](https://docs.kuberocketci.io/docs/operator-guide/devsecops/security-pipelines) page has been updated. ([EPMDEDP-17560](https://jiraeu.epam.com/browse/EPMDEDP-17560), [#452](https://github.com/KubeRocketCI/docs/pull/452)) ([EPMDEDP-16071](https://jiraeu.epam.com/browse/EPMDEDP-16071), [#461](https://github.com/KubeRocketCI/docs/pull/461)) ([EPMDEDP-17703](https://jiraeu.epam.com/browse/EPMDEDP-17703), [#462](https://github.com/KubeRocketCI/docs/pull/462))
+* The [Install and Integrate DefectDojo](https://docs.kuberocketci.io/docs/operator-guide/devsecops/defectdojo) page has been updated for DefectDojo 3.5.0 and the portal configuration. ([EPMDEDP-17452](https://jiraeu.epam.com/browse/EPMDEDP-17452), [#454](https://github.com/KubeRocketCI/docs/pull/454), [#455](https://github.com/KubeRocketCI/docs/pull/455)) ([EPMDEDP-16071](https://jiraeu.epam.com/browse/EPMDEDP-16071), [#461](https://github.com/KubeRocketCI/docs/pull/461))
+* The [Security and Compliance: Overview](https://docs.kuberocketci.io/docs/operator-guide/devsecops/overview) page has been updated. ([EPMDEDP-17560](https://jiraeu.epam.com/browse/EPMDEDP-17560), [#452](https://github.com/KubeRocketCI/docs/pull/452)) ([EPMDEDP-16071](https://jiraeu.epam.com/browse/EPMDEDP-16071), [#461](https://github.com/KubeRocketCI/docs/pull/461))
+* The [Feature Is Not Configured](https://docs.kuberocketci.io/docs/operator-guide/troubleshooting/feature-not-configured), [PipelineRun History and Logs Are Missing](https://docs.kuberocketci.io/docs/operator-guide/troubleshooting/pipelinerun-history-missing), [Portal Login and Session Issues](https://docs.kuberocketci.io/docs/operator-guide/troubleshooting/portal-login-issues) and [Triggered By Is N/A or Administration Is Missing](https://docs.kuberocketci.io/docs/operator-guide/troubleshooting/triggered-by-and-administration) troubleshooting pages have been added. ([EPMDEDP-16750](https://jiraeu.epam.com/browse/EPMDEDP-16750), [#448](https://github.com/KubeRocketCI/docs/pull/448))
+* The [SonarQube Integration](https://docs.kuberocketci.io/docs/operator-guide/code-quality/sonarqube) page has been updated with the New way quality profile and the Mastery, Standard and Light quality gates. ([EPMDEDP-17530](https://jiraeu.epam.com/browse/EPMDEDP-17530), [#463](https://github.com/KubeRocketCI/docs/pull/463))
+* The [Tekton Long-Term Log Storage](https://docs.kuberocketci.io/docs/operator-guide/ci/tekton-long-term-storage) and [Install Tekton](https://docs.kuberocketci.io/docs/operator-guide/install-tekton) pages have been updated for Tekton Results v0.21.0. ([EPMDEDP-17527](https://jiraeu.epam.com/browse/EPMDEDP-17527), [#449](https://github.com/KubeRocketCI/docs/pull/449))
+* The [Install via Add-Ons](https://docs.kuberocketci.io/docs/operator-guide/add-ons-overview) page has been updated: Tekton Cache is renamed to krci-cache. ([EPMDEDP-17545](https://jiraeu.epam.com/browse/EPMDEDP-17545), [#451](https://github.com/KubeRocketCI/docs/pull/451))
+* The [External Secrets Operator Integration](https://docs.kuberocketci.io/docs/operator-guide/secrets-management/external-secrets-operator-integration) and [Install External Secrets Operator](https://docs.kuberocketci.io/docs/operator-guide/secrets-management/install-external-secrets-operator) pages have been updated to the `external-secrets.io/v1` API. ([EPMDEDP-17449](https://jiraeu.epam.com/browse/EPMDEDP-17449), [#460](https://github.com/KubeRocketCI/docs/pull/460))
+* The [Install Velero](https://docs.kuberocketci.io/docs/operator-guide/disaster-recovery/install-velero-add-ons) page has been updated for the Velero plugin v1.14.0. ([EPMDEDP-17458](https://jiraeu.epam.com/browse/EPMDEDP-17458), [#457](https://github.com/KubeRocketCI/docs/pull/457))
+* The [ReportPortal SSO with Keycloak (SAML)](https://docs.kuberocketci.io/docs/operator-guide/project-management-and-reporting/reportportal-keycloak) page has been updated with signing SAML requests for ReportPortal 26.0.x. ([EPMDEDP-17461](https://jiraeu.epam.com/browse/EPMDEDP-17461), [#459](https://github.com/KubeRocketCI/docs/pull/459))
+
+The [User Guide](https://docs.kuberocketci.io/docs/user-guide) section is updated with the following:
+
+* The [Security Findings](https://docs.kuberocketci.io/docs/user-guide/security/security-findings) page has been added. ([EPMDEDP-16071](https://jiraeu.epam.com/browse/EPMDEDP-16071), [#461](https://github.com/KubeRocketCI/docs/pull/461)) ([EPMDEDP-17703](https://jiraeu.epam.com/browse/EPMDEDP-17703), [#462](https://github.com/KubeRocketCI/docs/pull/462))
+* The [Add Git Server](https://docs.kuberocketci.io/docs/user-guide/add-git-server) and [Manage Git Servers](https://docs.kuberocketci.io/docs/user-guide/git-server-overview) pages have been updated. ([EPMDEDP-17421](https://jiraeu.epam.com/browse/EPMDEDP-17421), [#450](https://github.com/KubeRocketCI/docs/pull/450))
+* The [Manage Deployments](https://docs.kuberocketci.io/docs/user-guide/manage-environments) page has been updated with the security findings of an Environment. ([EPMDEDP-16071](https://jiraeu.epam.com/browse/EPMDEDP-16071), [#461](https://github.com/KubeRocketCI/docs/pull/461))
+
+The [Developer Guide](https://docs.kuberocketci.io/docs/developer-guide) section is updated with the following:
+
+* The [KubeRocketCI Contribution](https://docs.kuberocketci.io/docs/developer-guide/edp-workflow) page has been updated. ([EPMDEDP-17447](https://jiraeu.epam.com/browse/EPMDEDP-17447), [#446](https://github.com/KubeRocketCI/docs/pull/446))
+
+The [FAQ](https://docs.kuberocketci.io/faq/general-questions) section is updated with the following:
+
+* The [General Questions](https://docs.kuberocketci.io/faq/general-questions) page has been updated. ([EPMDEDP-16750](https://jiraeu.epam.com/browse/EPMDEDP-16750), [#448](https://github.com/KubeRocketCI/docs/pull/448))
+* The [Logging, Monitoring, and Tracing](https://docs.kuberocketci.io/faq/observability) page has been updated. ([EPMDEDP-16750](https://jiraeu.epam.com/browse/EPMDEDP-16750), [#448](https://github.com/KubeRocketCI/docs/pull/448))
+* The [Pipelines Management](https://docs.kuberocketci.io/faq/pipelines) page has been updated. ([EPMDEDP-16750](https://jiraeu.epam.com/browse/EPMDEDP-16750), [#448](https://github.com/KubeRocketCI/docs/pull/448))
+* The [How to Deploy a Specific Version of an Application?](https://docs.kuberocketci.io/faq/how-to/application-deployment/deploy-specific-application-version) page has been updated. ([EPMDEDP-16750](https://jiraeu.epam.com/browse/EPMDEDP-16750), [#448](https://github.com/KubeRocketCI/docs/pull/448))
+* The [How Can I Access Application Logs?](https://docs.kuberocketci.io/faq/how-to/developer/access-application-logs) page has been updated. ([EPMDEDP-16750](https://jiraeu.epam.com/browse/EPMDEDP-16750), [#448](https://github.com/KubeRocketCI/docs/pull/448))
+* The [How to View Grafana Metrics for an Application?](https://docs.kuberocketci.io/faq/how-to/developer/access-grafana-dashboard) page has been updated. ([EPMDEDP-16750](https://jiraeu.epam.com/browse/EPMDEDP-16750), [#448](https://github.com/KubeRocketCI/docs/pull/448))
+* The [How to Understand the Deployment and Its Relation to Environments?](https://docs.kuberocketci.io/faq/how-to/developer/deployment-flow-and-environments) page has been updated. ([EPMDEDP-16750](https://jiraeu.epam.com/browse/EPMDEDP-16750), [#448](https://github.com/KubeRocketCI/docs/pull/448))
+* The [How Can I Open the Application Terminal?](https://docs.kuberocketci.io/faq/how-to/developer/open-application-terminal) page has been updated. ([EPMDEDP-16750](https://jiraeu.epam.com/browse/EPMDEDP-16750), [#448](https://github.com/KubeRocketCI/docs/pull/448))
+* The [How to (Re)Deploy an Application?](https://docs.kuberocketci.io/faq/how-to/developer/redeploy-application) page has been updated. ([EPMDEDP-16750](https://jiraeu.epam.com/browse/EPMDEDP-16750), [#448](https://github.com/KubeRocketCI/docs/pull/448))
+* The [How to Remove Applications or Perform Environment Cleanup?](https://docs.kuberocketci.io/faq/how-to/developer/remove-applications-cleanup) page has been updated. ([EPMDEDP-16750](https://jiraeu.epam.com/browse/EPMDEDP-16750), [#448](https://github.com/KubeRocketCI/docs/pull/448))
+* The [How to Troubleshoot Issues in the Create Resource Window?](https://docs.kuberocketci.io/faq/how-to/developer/unprocessable-entity-message) page has been updated. ([EPMDEDP-16750](https://jiraeu.epam.com/browse/EPMDEDP-16750), [#448](https://github.com/KubeRocketCI/docs/pull/448))
+* The [How Does KubeRocketCI Determine the Default Namespace on First Login?](https://docs.kuberocketci.io/faq/how-to/devops/determine-default-namespace-first-login) page has been updated. ([EPMDEDP-16750](https://jiraeu.epam.com/browse/EPMDEDP-16750), [#448](https://github.com/KubeRocketCI/docs/pull/448))
+* The [How Can I Set Namespaces in KubeRocketCI?](https://docs.kuberocketci.io/faq/how-to/devops/set-namespaces-kuberocketci) page has been updated. ([EPMDEDP-16750](https://jiraeu.epam.com/browse/EPMDEDP-16750), [#448](https://github.com/KubeRocketCI/docs/pull/448))
 
 ## Version 3.16.1 <a name="3.16.1"></a> (November 7, 2026)
 
