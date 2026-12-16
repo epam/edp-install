@@ -381,8 +381,7 @@ edp-tekton:
         cmake: true
         make: true
       cs:
-        dotnet3.1: false
-        dotnet6.0: false
+        dotnet10.0: false
       docker: true
       gitops: true
       go:
