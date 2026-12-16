@@ -385,17 +385,13 @@ edp-tekton:
         dotnet6.0: false
       docker: true
       gitops: true
-      groovy: true
       go:
-        beego: true
         gin: true
         operatorsdk: true
       helm: true
       helm-pipeline: true
       infrastructure: true
       java:
-        java8: false
-        java11: true
         java17: true
         java21: true
       js:
