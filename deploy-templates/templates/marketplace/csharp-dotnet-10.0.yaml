@@ -4,10 +4,10 @@ kind: Template
 metadata:
   name: csharp-app
 spec:
-  displayName: Modern Applications with C# .NET 6.0
+  displayName: Modern Applications with C# .NET 10.0
   buildTool: dotnet
   type: application
-  framework: dotnet-6.0
+  framework: dotnet-10.0
   language: csharp
   description: Develop modern, high-performance applications using C# and the latest version of the .NET framework.
   category: web
@@ -21,7 +21,7 @@ spec:
   maintainers:
     - name: SupportEPMD-EDP
       email: SupportEPMD-EDP@epam.com
-  source: https://github.com/epmd-edp/csharp-dotnet-dotnet-6.0
+  source: https://github.com/KubeRocketCI/tmpl-csharp-dotnet-dotnet-10.0
   version: 0.1.0
   minEDPVersion: 3.4.0
   maturity: stable
