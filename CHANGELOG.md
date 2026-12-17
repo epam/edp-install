@@ -13,11 +13,29 @@ _**NOTE**: For details on EDP releases, please refer to the [RELEASES.md](./RELE
 ### Routine
 
 - Update current development version
+
+
+<a name="v3.17.0"></a>
+## [v3.17.0] - 2026-12-17
+### Features
+
+- Use .NET 10.0 for the C# pipelines and the marketplace template
+- Add the DefectDojo settings of the portal
+- Add RBAC for Agent Substrate worker pools
+- Rename edp-tekton.tekton-cache values to krci-cache
+
+### Routine
+
+- Update component versions for the 3.17.0 release
+- Point the marketplace templates to the KubeRocketCI organization
+- Remove the Beego, Groovy, Java 11 and Java 8 pipeline switches
+- Update current development version
 - Remove unused apiGatewayUrl from krci-config
 - Update current development version
 
 ### Documentation
 
+- Add 3.16.1 release to RELEASES.md
 - Add 3.16 release to RELEASES.md
 
 
@@ -858,7 +876,8 @@ _**NOTE**: For details on EDP releases, please refer to the [RELEASES.md](./RELE
 <a name="v3.4.0"></a>
 ## [v3.4.0] - 2023-08-18
 
-[Unreleased]: https://github.com/epam/edp-install/compare/v3.16.1...HEAD
+[Unreleased]: https://github.com/epam/edp-install/compare/v3.17.0...HEAD
+[v3.17.0]: https://github.com/epam/edp-install/compare/v3.16.1...v3.17.0
 [v3.16.1]: https://github.com/epam/edp-install/compare/v3.16.0...v3.16.1
 [v3.16.0]: https://github.com/epam/edp-install/compare/v3.15.0...v3.16.0
 [v3.15.0]: https://github.com/epam/edp-install/compare/v3.14.1...v3.15.0
