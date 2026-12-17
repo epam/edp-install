@@ -21,12 +21,12 @@ A Helm chart for KubeRocketCI Platform
 
 | Repository | Name | Version |
 |------------|------|---------|
-| @epamedp | cd-pipeline-operator | 2.34.0 |
-| @epamedp | codebase-operator | 2.37.0 |
-| @epamedp | edp-tekton | 0.29.0 |
-| @epamedp | gerrit-operator | 2.26.0 |
-| @epamedp | gitfusion | 0.8.0 |
-| @epamedp | krci-portal | 0.10.0 |
+| @epamedp | cd-pipeline-operator | 2.35.0 |
+| @epamedp | codebase-operator | 2.38.0 |
+| @epamedp | edp-tekton | 0.30.0 |
+| @epamedp | gerrit-operator | 2.27.0 |
+| @epamedp | gitfusion | 0.8.1 |
+| @epamedp | krci-portal | 0.11.0 |
 
 ## Values
 
