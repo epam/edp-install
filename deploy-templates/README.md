@@ -1,6 +1,6 @@
 # edp-install
 
-![Version: 3.17.0-SNAPSHOT](https://img.shields.io/badge/Version-3.17.0--SNAPSHOT-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.17.0-SNAPSHOT](https://img.shields.io/badge/AppVersion-3.17.0--SNAPSHOT-informational?style=flat-square)
+![Version: 3.18.0-SNAPSHOT](https://img.shields.io/badge/Version-3.18.0--SNAPSHOT-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.18.0-SNAPSHOT](https://img.shields.io/badge/AppVersion-3.18.0--SNAPSHOT-informational?style=flat-square)
 
 A Helm chart for KubeRocketCI Platform
 
@@ -21,12 +21,12 @@ A Helm chart for KubeRocketCI Platform
 
 | Repository | Name | Version |
 |------------|------|---------|
-| @epamedp | cd-pipeline-operator | 2.34.0 |
-| @epamedp | codebase-operator | 2.37.0 |
-| @epamedp | edp-tekton | 0.29.0 |
-| @epamedp | gerrit-operator | 2.26.0 |
-| @epamedp | gitfusion | 0.8.0 |
-| @epamedp | krci-portal | 0.10.0 |
+| @epamedp | cd-pipeline-operator | 2.35.0 |
+| @epamedp | codebase-operator | 2.38.0 |
+| @epamedp | edp-tekton | 0.30.0 |
+| @epamedp | gerrit-operator | 2.27.0 |
+| @epamedp | gitfusion | 0.8.1 |
+| @epamedp | krci-portal | 0.11.0 |
 
 ## Values
 
