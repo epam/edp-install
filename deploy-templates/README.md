@@ -43,6 +43,7 @@ A Helm chart for KubeRocketCI Platform
 | codebase-operator.ingressController | string | `"nginx"` | Ingress controller for the GitServer EventListener webhook: "nginx" (Ingress) or "envoy" (Gateway API HTTPRoute). When set to "envoy", the operator attaches an HTTPRoute to global.gatewayApi.{gatewayName,gatewayNamespace}. |
 | edp-tekton.clusterName | string | `""` | Cluster name used to construct the krci-portal pipeline URL (/c/<clusterName>/...). Must match krci-portal.configEnv.DEFAULT_CLUSTER_NAME. If left empty, falls back to the first segment of global.dnsWildCard. |
 | edp-tekton.enabled | bool | `true` |  |
+| edp-tekton.extraGitServerSecretNames | list | `[]` | Additional git server secret names the interceptor and the reporter are allowed to read. Needed only for a GitServer secret that is not covered: secrets of gitServers entries whose gitProvider is enabled, ci-PROVIDER of each enabled provider and gerrit-ciuser-sshkey (with gerrit) are covered. |
 | edp-tekton.gitServers | object | `{}` |  |
 | edp-tekton.interceptor.enabled | bool | `true` | Deploy KubeRocketCI interceptor as a part of pipeline library when true. Default: true |
 | edp-tekton.krci-cache.enabled | bool | `true` |  |
