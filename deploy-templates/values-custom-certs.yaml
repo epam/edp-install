@@ -1,45 +1,44 @@
-global:
-  gitProviders:
-    - gitlab
-  dnsWildCard:
-  platform: openshift
+# Private CA of the Git servers and of the image registry.
+# All components use one secret in the release namespace, key `ca.crt`. Create the secret before the install:
+#   kubectl create secret generic custom-ca-certificates --from-file=ca.crt=<ca.pem> -n <namespace>
+# After a CA change, restart the codebase operator, the interceptor, the reporter, gitfusion,
+# the portal and Gerrit.
+# Argo CD does not use this secret. Add the CA to its ConfigMap `argocd-tls-certs-cm`,
+# with the Git server host name as the key.
 
-  # Define the Image Registry that will be used in Pipelines.
-  # This section is optional, and users can configure the registry within the EDP Portal user interface.
-  #
-  # Platform supports several types of registries, such as 'ecr', 'harbor', 'dockerhub' and 'openshift'.
-  # 'openshift' registry is available only in case if platform is deployed on the OpenShift cluster and the variable global.platform is set to 'openshift'
-  #
-  # Below is an example of endpoint values for each registry type:
-  # type:      | url
-  # =============================
-  # ecr        | <aws_account_id>.dkr.ecr.<aws_region>.amazonaws.com
-  # harbor     | <registry.example.com>
-  # dockerhub  | 'docker.io'
-  # openshift  | <image-registry.openshift-image-registry.svc:5000>
-  #
-  # For example to integrate platform with dockerhub and publish image under 'my_user' account:
-  # dockerRegistry:
-  #   type: "dockerhub"
-  #   url: "docker.io"
-  #   space: "my_user"
-  # As a result all image artifacts are published under https://hub.docker.com/repository/docker/my_user
-  dockerRegistry:
-    type: ""
-    url: ""
-    space: ""
+codebase-operator:
+  caCerts:
+    enabled: true
+    secret: custom-ca-certificates
 
-externalSecrets:
-  enabled: false
+edp-tekton:
+  interceptor:
+    caCerts:
+      enabled: true
+      secret: custom-ca-certificates
+  reporter:
+    caCerts:
+      enabled: true
+      secret: custom-ca-certificates
+  kaniko:
+    customCert: true
+
+gitfusion:
+  caCerts:
+    enabled: true
+    secret: custom-ca-certificates
 
 krci-portal:
+  configEnv:
+    # `krci-portal.tektonResults.caCert` replaces this value. With both, add this CA to `caCert`.
+    NODE_EXTRA_CA_CERTS: /etc/ssl/certs/ca.crt
+
   volumes:
   - name: custom-ca
     secret:
       defaultMode: 420
       secretName: custom-ca-certificates
 
-  # -- Additional volumeMounts to be added to the container
   volumeMounts:
   - name: custom-ca
     mountPath: /etc/ssl/certs/ca.crt
@@ -47,43 +46,8 @@ krci-portal:
     subPath: ca.crt
 
 gerrit-operator:
-  enabled: false
   gerrit:
+    # Gerrit imports only the first certificate of each secret key.
     caCerts:
-      # -- Flag for enabling additional CA certificates
       enabled: true
-      # -- Change init CA certificates container image
-      image: adoptopenjdk/openjdk11:alpine
-      # -- Name of the secret containing additional CA certificates
       secret: custom-ca-certificates
-
-edp-tekton:
-  gitlab:
-    host: gitlab.com
-
-# -- Enable SSO for EDP components. Required keycloak-operator deployment. Default: false
-sso:
-  enabled: false
-  # -- Keycloak URL
-  keycloakUrl: https://keycloak.example.com
-  # -- Administrators of your tenant
-  admins:
-    - "stub_user_one@example.com"
-  # -- Developers of your tenant
-  developers:
-    - "stub_user_one@example.com"
-    - "stub_user_two@example.com"
-
-   # -- Additional volumes to be added to the OAuth2-proxy pod
-  extraVolumes:
-    - name: custom-ca
-      secret:
-        defaultMode: 420
-        secretName: custom-ca
-
-  # -- Additional volumeMounts to be added to the OAuth2-proxy container
-  extraVolumeMounts:
-    - name: custom-ca
-      mountPath: /etc/ssl/certs/ca.crt
-      readOnly: true
-      subPath: ca.crt
