@@ -492,6 +492,9 @@ edp-tekton:
   #   my-gitlab:
   #     gitProvider: gitlab
   #     host: gitlab.com
+  #     # -- Secret with the keys token, username and secretString. Required for GitLab.
+  #     secretRef:
+  #       name: ci-gitlab
   #     # -- Enable creation of QuickLink for GitLab
   #     quickLink:
   #       enabled: true

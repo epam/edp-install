@@ -47,6 +47,9 @@ edp-tekton:
     gitlab:
       gitProvider: gitlab
       host: git.example.com
+      # Secret with the keys token, username and secretString.
+      secretRef:
+        name: ci-gitlab
       webhook:
         # The URL where GitLab webhooks should be sent. This should be routed appropriately in your environment.
         url: https://event-listener-gitlab.example.com
