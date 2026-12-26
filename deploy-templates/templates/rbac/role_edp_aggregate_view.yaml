@@ -39,7 +39,6 @@ rules:
       - gerritmergerequests
       - gerritprojectaccesses
       - gerritprojects
-      - gerritreplicationconfigs
       - gerrits
       - gitservers
       - jiraissuemetadatas
