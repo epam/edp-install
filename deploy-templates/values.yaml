@@ -577,6 +577,9 @@ edp-tekton:
   #   my-bitbucket:
   #     gitProvider: bitbucket
   #     host: bitbucket.org
+  #     # -- Secret with the keys token, username and secretString. token is the raw API token.
+  #     secretRef:
+  #       name: ci-bitbucket
   #     # -- Enable creation of QuickLink for Bitbucket
   #     quickLink:
   #       enabled: true
