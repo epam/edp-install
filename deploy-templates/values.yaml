@@ -446,11 +446,14 @@ edp-tekton:
   # GitServers configuration section
   # GitServer creation depends on the gitProviders configuration, if gitProvider is not enabled,
   # the GitServer will not be created.
+  # Each entry requires url and secretRef.
+  # url: https://host or https://host:port, for example https://git.example.com:8443.
+  # Host in lower case. No port 443, no path, no final slash.
   gitServers: {}
   #   my-github:
   #     gitProvider: github
-  #     host: github.com
-  #     # -- Secret with the keys token, username and secretString. Required for GitHub.
+  #     url: https://github.com
+  #     # -- Secret with the keys token, username and secretString
   #     secretRef:
   #       name: ci-github-app
   #     # -- Enable creation of QuickLink for GitHub
@@ -491,8 +494,8 @@ edp-tekton:
 
   #   my-gitlab:
   #     gitProvider: gitlab
-  #     host: gitlab.com
-  #     # -- Secret with the keys token, username and secretString. Required for GitLab.
+  #     url: https://gitlab.com
+  #     # -- Secret with the keys token, username and secretString
   #     secretRef:
   #       name: ci-gitlab
   #     # -- Enable creation of QuickLink for GitLab
@@ -533,11 +536,10 @@ edp-tekton:
 
   #   my-gerrit:
   #     gitProvider: gerrit
-  #     host: gerrit.example.com
+  #     url: https://gerrit.example.com
   #     # -- Enable creation of QuickLink for Gerrit
   #     quickLink:
   #       enabled: true
-  #     httpsPort: 443
   #     # -- Secret with the keys token, username and secretString
   #     secretRef:
   #       name: ci-gerrit
@@ -576,7 +578,7 @@ edp-tekton:
 
   #   my-bitbucket:
   #     gitProvider: bitbucket
-  #     host: bitbucket.org
+  #     url: https://bitbucket.org
   #     # -- Secret with the keys token, username and secretString. token is the raw API token.
   #     secretRef:
   #       name: ci-bitbucket

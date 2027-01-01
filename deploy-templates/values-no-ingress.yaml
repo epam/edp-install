@@ -46,7 +46,7 @@ edp-tekton:
   gitServers:
     gitlab:
       gitProvider: gitlab
-      host: git.example.com
+      url: https://git.example.com
       # Secret with the keys token, username and secretString.
       secretRef:
         name: ci-gitlab
